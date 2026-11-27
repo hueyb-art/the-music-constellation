@@ -39,8 +39,24 @@ globes are **private repos with no Pages**, because GitHub will not publish from
 repo on a free account. Three routes exist whenever one of them should be reachable, and the
 middle one has a catch: make the repo public; pay for GitHub Pro, which keeps the *source*
 private while the *site* is still public; or deploy from the private repo through Cloudflare
-Pages, free, with an optional password. **None of this has been decided** — see
-`business-affecting-defaults-need-asking`.
+Pages, free, with an optional password.
+
+**GitHub Pro was considered on 2026-11-26 and declined, and the reason should stop anyone
+re-researching it.** GitHub's docs: *"To publish a GitHub Pages site privately, you need to
+have an organization account. Additionally, your organization must use GitHub Enterprise
+Cloud."* So Pro closes the **source**, never the **site** — and access-controlled Pages is
+not available on a personal account at any price. For these projects that distinction barely
+matters anyway: every one is static JSON fetched by the browser, so a public site hands over
+`data/corpus.json` whole. Private repo plus public site is close to publishing the work.
+Nothing else justified it either — the only Actions workflows, in the surveillance and
+medical maps, have had their schedules commented out since September.
+
+**If any of these is ever published, the registers go with it unless something stops them.**
+Pages serves the files in the publishing source, so `source/*.tsv` would be fetchable raw —
+including the `working` columns that the pantheon's §10a exists to keep off cards. The build
+leak-checks what reaches `corpus.json`; it does not guard what is reachable as a static file.
+Publish from a `docs/` folder, or move the registers out of the served tree, and do it before
+the first deploy rather than after.
 
 `nt-companion` and `mic-assistant` are iOS and cannot have a web link; the pitch repo is
 markdown and deliberately unserved.
