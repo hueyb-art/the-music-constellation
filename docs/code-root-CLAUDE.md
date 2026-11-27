@@ -15,6 +15,36 @@ This folder is the root for all of Huey's repos (GitHub: **hueyb-art**). New rep
 - **jazz-constellation/**, **hiphop-constellation/**, **reggae-constellation/** — legacy single-file apps, superseded by the above. **Do not modify** until the post-validation handover step in the-music-constellation/docs/ROADMAP.md (README notes + redirects, only after Huey confirms the new site works).
 - **the-music-constellation-pitch/** — pitch and partnership materials (backer brief, talking points, deck outline, rights and clearance notes). Markdown only, in its own **private** repo `hueyb-art/the-music-constellation-pitch` (created 2026-09-01). Kept out of the public app repo so none of it is ever served from the live Pages site — if it ever needs to move, it stays private.
 
+## The launcher — every site on one port (built 2026-11-26)
+
+`index.html` and `sites.command` in this folder. **Double-click `sites.command` in Finder**, or
+`cd ~/code && ./sites.command`, and all eleven sites open from
+**http://localhost:8700/**. Huey's purpose, in his words: *"so that I can check them and
+think about improvements for myself at the moment."*
+
+**One server, not eleven.** Every project uses purely relative paths — measured, **0
+absolute-root references across all eight** of the current sites — so a single
+`python3 -m http.server` rooted at `~/code` reaches each of them at `/<folder>/`. That is why
+there is no per-project port to remember here and no need to start anything individually.
+A project that ever gains an absolute `/js/…` reference breaks this and would have to be
+served on its own port again, so keep paths relative.
+
+It binds **127.0.0.1 only**, so it is reachable from this Mac and nowhere else, and `~/code`
+is not a git repo, so neither file is committed anywhere.
+
+**Two of eleven have a public URL**: the music and art constellations, whose cards carry a
+second button to their live GitHub Pages site beside the local one — useful for seeing where
+local has run ahead of what is published. The science constellation, The Named and the four
+globes are **private repos with no Pages**, because GitHub will not publish from a private
+repo on a free account. Three routes exist whenever one of them should be reachable, and the
+middle one has a catch: make the repo public; pay for GitHub Pro, which keeps the *source*
+private while the *site* is still public; or deploy from the private repo through Cloudflare
+Pages, free, with an optional password. **None of this has been decided** — see
+`business-affecting-defaults-need-asking`.
+
+`nt-companion` and `mic-assistant` are iOS and cannot have a web link; the pitch repo is
+markdown and deliberately unserved.
+
 ## Standing workflow rules (from Huey, 2026-06-12)
 
 1. **Ask first.** Reach alignment via clarifying questions (one at a time, with a recommended answer) before structural changes. Explore the code instead of asking when the code can answer.
