@@ -32,6 +32,16 @@ served on its own port again, so keep paths relative.
 It binds **127.0.0.1 only**, so it is reachable from this Mac and nowhere else, and `~/code`
 is not a git repo, so neither file is committed anywhere.
 
+**`~/Desktop/My Sites/` holds two double-clickable apps**, added 2026-11-26 so none of this
+needs Claude or a Terminal: **Open My Sites** starts the server and opens the page, **Stop My
+Sites** shuts it down. They are tiny unsigned bundles wrapping the same `python3 -m
+http.server`; `LSUIElement` keeps them out of the Dock, and `nohup` lets the server outlive
+the launcher, which quits in a second. Both are safe to double-click twice — Open just
+reopens the page if the server is already up, Stop says so if it is already down. Anything
+that stops them raises a dialog as well as a notification, because a notification can be
+silenced. They read `~/code` by path, so **moving or renaming that folder breaks them**, and
+they check for it rather than failing silently.
+
 **Two of eleven have a public URL**: the music and art constellations, whose cards carry a
 second button to their live GitHub Pages site beside the local one — useful for seeing where
 local has run ahead of what is published. The science constellation, The Named and the four
